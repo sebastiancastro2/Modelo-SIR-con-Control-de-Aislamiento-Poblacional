@@ -4,6 +4,10 @@ Proyecto del curso **MA4703 Control Óptimo: Teoría y Laboratorio** (FCFM, Univ
 
 En el contexto de la pandemia de COVID-19 se estudia el aislamiento poblacional como medida no farmacéutica para controlar un brote. Calibramos un modelo SIR con datos de 2020 de la Región Metropolitana y formulamos problemas de control óptimo para decidir **cuánto aislar y cuándo**. Los problemas se resuelven con el principio del máximo de Pontryagin (método directo y shooting) y con la ecuación de Hamilton-Jacobi-Bellman.
 
+📄 [Informe del proyecto (PDF)](documentos/informe.pdf) · 🖼️ [Póster (alta resolución)](documentos/poster.jpg)
+
+<p align="center"><a href="documentos/poster.jpg"><img src="figuras/poster_vista_previa.jpg" width="600"></a></p>
+
 ## Modelo
 
 Con $S$ e $I$ como proporciones de susceptibles e infectados, y $u(t) \in [0,1]$ como la fracción en que el aislamiento reduce los contactos:
@@ -55,13 +59,13 @@ Un aislamiento temporal solo atrasa el brote: al levantarlo quedan casi todos lo
 
 <p align="center"><img src="figuras/escenarios_aislamiento.png" width="600"></p>
 
-**Control óptimo** (valor óptimo $J^*$ obtenido con el método directo):
+**Control óptimo.** El método directo y el shooting convergen al mismo costo óptimo:
 
-| | $J^*$ | $u$ máximo | Resultado |
-|---|---|---|---|
-| $J_1$ | 10.475 | ≈ 0.055 | Control débil: los contagiados acumulados bajan solo ~2.4 puntos (75.9 % → 73.5 %) |
-| $J_2$ | 6.709 | 0.46 | Mantiene $R_e \approx 1$ durante meses y deja menos de 10 % de contagiados al día 365, pero $R_e(T) \approx 1.38$: con horizonte finito, la epidemia sigue activa al final |
-| $J_3$ | 10.676 | 0.136 | El pico de infectados queda justo en el umbral ($I_{max} \approx 0.101$) |
+| | $J^*$ directo | $J^*$ shooting | $u$ máximo | Resultado |
+|---|---|---|---|---|
+| $J_1$ | 10.4750 | 10.4747 | ≈ 0.055 | Control débil: el pico de $I$ baja de 0.132 a 0.119 y los contagiados acumulados de 75.9 % a 73.5 % |
+| $J_2$ | 6.7087 | 6.7087 | ≈ 0.46 | Mantiene $R_e \approx 1$ entre los días ~100 y 200 y deja menos de 10 % de contagiados al día 365, pero $R_e(T) \approx 1.38$: la epidemia se pospone más allá del horizonte |
+| $J_3$ | 10.6761 | 10.6761 | ≈ 0.136 | El pico de infectados queda en 0.101, justo sobre $I_{max} = 0.1$; acumulado de 71.7 % |
 
 <p align="center"><img src="figuras/control_optimo_suavizado.png" width="650"><br><em>Solución para J₂: aislamiento óptimo, infectados y número reproductivo efectivo.</em></p>
 
@@ -73,9 +77,12 @@ Un aislamiento temporal solo atrasa el brote: al levantarlo quedan casi todos lo
 
 ```
 ├── proyecto_aislamiento_poblacional.ipynb   # notebook con todo el desarrollo
+├── documentos/
+│   ├── informe.pdf                          # informe del proyecto
+│   └── poster.jpg                           # póster científico
 ├── datos/
 │   └── Covid-19.csv                         # casos confirmados acumulados por comuna
-├── figuras/                                 # figuras usadas en este README
+├── figuras/                                 # figuras y vista previa del póster para este README
 └── Project.toml                             # dependencias de Julia
 ```
 
